@@ -15,6 +15,7 @@ import static jakarta.persistence.CascadeType.PERSIST;
 public class Client {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    private String type;   // PARTICULIER, ENTREPRISE ou VIP
     private String nom;
     private String prenom;
     private String email;

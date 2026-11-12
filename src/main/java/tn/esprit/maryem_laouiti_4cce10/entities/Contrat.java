@@ -16,6 +16,7 @@ public class Contrat {
     private Long id;
     private LocalDate dateSignature;
     private double montantTotal;
+    private boolean valide;   // <-- à ajouter
 
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "reservation_id", unique = true)

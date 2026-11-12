@@ -47,8 +47,7 @@ public class LocationManager {
 
         // ---------- 2. tarif de base ----------
         long j = ChronoUnit.DAYS.between(r.getDateDebut(), r.getDateFin()) + 1;
-        double m = j * r.getVehicule().getTarifJournalier();
-
+        double m = j * r.getVehicule().getPrixJour();
         // ---------- 3. remises ----------
         String t = r.getClient().getType();
         if (t.equals("PARTICULIER")) {

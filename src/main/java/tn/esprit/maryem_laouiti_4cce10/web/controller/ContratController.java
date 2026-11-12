@@ -60,7 +60,14 @@ public class ContratController {
                           @RequestBody Contrat contrat) {
         return contratService.update(id, contrat);
     }
-
+    @Operation(summary = "Créer un contrat avec ses paiements")
+    @ApiResponse(responseCode = "201", description = "Contrat et paiements créés")
+    @ApiResponse(responseCode = "400", description = "Données invalides")
+    @PostMapping("/with-payments")
+    @ResponseStatus(HttpStatus.CREATED)
+    public Contrat addWithPayments(@RequestBody Contrat contrat) {
+        return contratService.addWithPayments(contrat);
+    }
     @Operation(summary = "Supprimer un contrat")
     @ApiResponse(responseCode = "204", description = "Contrat supprimé")
     @ApiResponse(responseCode = "404", description = "Contrat introuvable")
