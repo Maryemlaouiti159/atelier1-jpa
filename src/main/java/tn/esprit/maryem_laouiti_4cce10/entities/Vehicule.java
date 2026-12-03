@@ -24,7 +24,11 @@ public class Vehicule {
 
     @OneToMany(mappedBy = "vehicule",fetch = FetchType.LAZY)
     private List<Maintenance> maintenances = new ArrayList<>();
+    @Enumerated(EnumType.STRING)
+    private CategorieVehicule categorie;
 
+    @Enumerated(EnumType.STRING)
+    private StatutVehicule statut = StatutVehicule.DISPONIBLE;
     @ManyToMany (fetch = FetchType.LAZY)
     @JoinTable(
             name = "vehicule_equipement",
